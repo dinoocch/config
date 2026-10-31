@@ -38,6 +38,7 @@
         config.nixos.modules.zfs
         # config.nixos.modules.desktop
         config.nixos.modules.nvidia
+        config.nixos.modules.llama-cpp
         # config.nixos.modules.wayland
         config.nixos.modules.rome
       ];

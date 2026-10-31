@@ -2,8 +2,6 @@
   config.nixos.modules.nvidia =
     { lib, ... }:
     {
-      nixpkgs.config.allowUnfree = true;
-
       services.xserver.videoDrivers = [ "nvidia" ];
 
       hardware.nvidia = {

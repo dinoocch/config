@@ -50,21 +50,31 @@
     description = "Hosts to deploy remotely via colmena.";
   };
 
-  config.flake.colmena = {
-    meta = {
-      specialArgs = config.meta.linuxSpecialArgs;
-      nixpkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
-      # Per-node Nixpkgs pin for hosts targeting a different `system` than the
-      # default above. See https://colmena.cli.rs meta.nodeNixpkgs.
-      nodeNixpkgs = lib.filterAttrs (_name: v: v != null) (
-        lib.mapAttrs (
-          _name: hostCfg: if hostCfg.system != "x86_64-linux" then import inputs.nixpkgs { inherit (hostCfg) system; } else null
-        ) config.colmena.hosts
-      );
-    };
-  }
-  // (
-    lib.mapAttrs (
+  config.flake.colmena =
+    {
+      meta = {
+        specialArgs = config.meta.linuxSpecialArgs;
+        nixpkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        # Per-node Nixpkgs pin for hosts targeting a different `system` than the
+        # default above. See https://colmena.cli.rs meta.nodeNixpkgs.
+        nodeNixpkgs = lib.filterAttrs (_name: v: v != null) (
+          lib.mapAttrs (
+            _name: hostCfg:
+            if hostCfg.system != "x86_64-linux" then
+              import inputs.nixpkgs {
+                inherit (hostCfg) system;
+                config.allowUnfree = true;
+              }
+            else
+              null
+          ) config.colmena.hosts
+        );
+      };
+    }
+    // (lib.mapAttrs (
       name: hostCfg:
       import ./_lib/colmenaSystem.nix {
         inherit (inputs) nixpkgs home-manager;
@@ -85,6 +95,5 @@
             null;
         inherit (hostCfg) targetUser;
       }
-    ) config.colmena.hosts
-  );
+    ) config.colmena.hosts);
 }

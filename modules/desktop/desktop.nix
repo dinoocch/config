@@ -44,7 +44,6 @@
     {
       imports = [ inputs.nix-index-database.nixosModules.nix-index ];
 
-      nixpkgs.config.allowUnfree = true;
       environment.pathsToLink = [ "/libexec" ]; # links /libexec from derivations to /run/current-system/sw
 
       environment.systemPackages = with pkgs; [

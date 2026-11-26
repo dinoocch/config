@@ -8,12 +8,15 @@
 }:
 let
   inherit (specialArgs) username;
+  pkgs = import nixpkgs {
+    inherit system;
+    config.allowUnfree = true;
+  };
 in
 nixpkgs.lib.nixosSystem {
   inherit specialArgs;
   modules = nixos-modules ++ [
-    nixpkgs.nixosModules.readOnlyPkgs
-    { nixpkgs.pkgs = specialArgs.pkgs; }
+    { nixpkgs.pkgs = pkgs; }
     {
       # make `nix run nixpkgs#nixpkgs` use the same nixpkgs as the one used by this flake.
       nix.registry.nixpkgs.flake = nixpkgs;

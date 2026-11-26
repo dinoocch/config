@@ -1,7 +1,14 @@
 # Local inference on rome
 
-`rome` imports `modules/services/llama-cpp.nix`, which runs the NixOS
-`llama-cpp` service with CUDA enabled for the RTX 3090.
+The local inference stack is currently **disabled**: the `llama-cpp` and
+`moltis` module imports are commented out in `hosts/rome/default.nix`.
+Apply with `sudo nixos-rebuild switch --flake .#rome` on rome to stop the
+services and remove the Moltis HTTPS site from the active configuration.
+Existing model caches and Moltis state are not deleted.
+
+To re-enable the setup, uncomment both imports and rebuild. The instructions
+below describe the enabled setup. `modules/services/llama-cpp.nix` runs the
+NixOS `llama-cpp` service with CUDA enabled for the RTX 3090.
 
 ## Initial configuration
 

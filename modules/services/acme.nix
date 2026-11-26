@@ -1,6 +1,6 @@
 {
   config.nixos.modules.acme =
-    _:
+    { config, lib, ... }:
     let
       admin_email = "dino@dinoocch.dev";
     in
@@ -14,6 +14,6 @@
       };
 
       # ACME data must be readable by the NGINX user
-      users.users.nginx.extraGroups = [ "acme" ];
+      users.users = lib.mkIf config.services.nginx.enable { nginx.extraGroups = [ "acme" ]; };
     };
 }

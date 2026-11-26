@@ -1,36 +1,40 @@
 { config, ... }:
 {
   config = {
-    nixos.modules.rome = _: {
-      imports = [ ./_hardware-configuration.nix ];
+    nixos.modules.rome =
+      { pkgs, ... }:
+      {
+        imports = [ ./_hardware-configuration.nix ];
 
-      boot.supportedFilesystems = [
-        "ext4"
-        "btrfs"
-        "xfs"
-        # "zfs"
-        "ntfs"
-        "fat"
-        "vfat"
-        "exfat"
-        "cifs"
-      ];
+        environment.systemPackages = [ pkgs.colmena ];
 
-      networking = {
-        hostName = "rome";
-        hostId = "2c1a46a1";
-        wireless.enable = false;
-        networkmanager.enable = false;
+        boot.supportedFilesystems = [
+          "ext4"
+          "btrfs"
+          "xfs"
+          # "zfs"
+          "ntfs"
+          "fat"
+          "vfat"
+          "exfat"
+          "cifs"
+        ];
 
-        enableIPv6 = true;
-        interfaces.enp7s0 = {
-          useDHCP = true;
+        networking = {
+          hostName = "rome";
+          hostId = "2c1a46a1";
+          wireless.enable = false;
+          networkmanager.enable = false;
+
+          enableIPv6 = true;
+          interfaces.enp7s0 = {
+            useDHCP = true;
+          };
+          # defaultGateway = "192.168.5.201";
         };
-        # defaultGateway = "192.168.5.201";
-      };
 
-      system.stateVersion = "23.05";
-    };
+        system.stateVersion = "23.05";
+      };
 
     nixos.hosts.rome = {
       nixosModules = [
@@ -38,8 +42,9 @@
         config.nixos.modules.zfs
         # config.nixos.modules.desktop
         config.nixos.modules.nvidia
-        config.nixos.modules.llama-cpp
-        config.nixos.modules.moltis
+        # Local inference stack disabled; re-enable both modules together.
+        # config.nixos.modules.llama-cpp
+        # config.nixos.modules.moltis
         config.nixos.modules.acme
         # config.nixos.modules.wayland
         config.nixos.modules.rome

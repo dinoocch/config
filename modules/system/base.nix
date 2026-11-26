@@ -33,12 +33,17 @@
     };
 
   config.nixos.modules.base =
+    { lib, pkgs, ... }:
     {
-      lib,
-      pkgs,
-      ...
-    }:
-    {
+      imports = [
+        {
+          # Apply the pull policy to every declaratively managed OCI container.
+          options.virtualisation.oci-containers.containers = lib.mkOption {
+            type = lib.types.attrsOf (lib.types.submodule { config.pull = lib.mkDefault "always"; });
+          };
+        }
+      ];
+
       boot.loader = {
         efi.canTouchEfiVariables = lib.mkDefault true;
         systemd-boot.enable = lib.mkDefault true;

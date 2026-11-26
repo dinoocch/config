@@ -40,10 +40,6 @@ in
   config.meta.linuxSpecialArgs = {
     inherit inputs;
     inherit (config.meta) username userfullname useremail;
-    pkgs = import inputs.nixpkgs {
-      system = x64_system;
-      config.allowUnfree = true;
-    };
     pkgs-unstable = import inputs.nixpkgs-unstable {
       system = x64_system;
       config.allowUnfree = true;

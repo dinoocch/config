@@ -39,6 +39,8 @@
         # config.nixos.modules.desktop
         config.nixos.modules.nvidia
         config.nixos.modules.llama-cpp
+        config.nixos.modules.moltis
+        config.nixos.modules.acme
         # config.nixos.modules.wayland
         config.nixos.modules.rome
       ];

@@ -2,6 +2,7 @@
   config.homeManager.modules.dev =
     {
       config,
+      inputs,
       lib,
       pkgs,
       ...
@@ -9,6 +10,13 @@
     with lib;
     let
       cfg = config.dino.dev;
+      rustBin = inputs.rust-overlay.lib.mkRustBin { } pkgs;
+      rustToolchain = rustBin.stable."1.100.1".default.override {
+        extensions = [
+          "rust-src"
+          "rust-analyzer"
+        ];
+      };
     in
     {
       options.dino.dev = {
@@ -43,19 +51,15 @@
         (mkIf cfg.rust {
           home.packages = with pkgs; [
             iconv
-            rustc
-            cargo
+            rustToolchain
             cargo-generate
             cargo-flamegraph
             cargo-nextest
             cargo-watch
-            rust-analyzer
-            rustfmt
-            rustPlatform.rustcSrc
           ];
 
           home.sessionVariables = {
-            RUST_SRC_PATH = pkgs.rustPlatform.rustLibSrc;
+            RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
             RUST_BACKTRACE = 1;
           };
         })

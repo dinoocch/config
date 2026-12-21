@@ -48,7 +48,6 @@
             secrets."/etc/zfs/rpool-nixos.cred" = "/etc/zfs/rpool-nixos.cred";
 
             systemd = {
-              enable = true;
               tpm2.enable = true;
 
               extraBin = {

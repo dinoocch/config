@@ -15,6 +15,7 @@
         htop
         btop
         ripgrep
+        leaf-markdown-viewer
 
         nh
         # nix-build --log-format internal-json -v |& nom --json

@@ -12,5 +12,7 @@
         pi
         copilot-cli
       ];
+
+      home.file.".pi/agent/settings.json".text = builtins.toJSON { defaultTools = [ "+codemode" ]; };
     };
 }
